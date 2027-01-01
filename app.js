@@ -44,7 +44,7 @@ function render(load){
   plot('trend',['First','Second','Final¹'],[[row[0],row[1],p],model.means[subject]],[names[who]+' (¹ forecast)','Course mean']);
   plot('pair',courses,scores,names);
   const tips=[];
-  if(row[3]>=6) tips.push('Review the lessons missed across '+row[3]+' absences and ask for catch-up exercises.');
+  if(row[3]>=6) tips.push('After '+row[3]+' absences, plan how to attend the next week of classes and ask for catch-up exercises.');
   if(row[4]===1) tips.push('Try two extra 25-minute study sessions this week.');
   if(row[1]<row[0] || row[2]>0 || p<10) tips.push('Bring the last marked assignment to a practice session and redo two missed questions.');
   const gap=scores[who][0]-scores[who][1];
@@ -60,3 +60,12 @@ el('reset').onclick=()=>{
   render(true);
 };
 el('reset').click();
+
+function showHistory(){
+  const rows=model.history[el('factor').selectedIndex];
+  el('history').innerHTML=rows.map(([label,count,mean])=>
+    '<div>'+label+' ('+count+' records) — '+mean.toFixed(2)+
+    '<meter min="0" max="20" value="'+mean+'" aria-label="'+label+'"></meter></div>').join('');
+}
+el('factor').onchange=showHistory;
+showHistory();
