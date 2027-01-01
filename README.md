@@ -10,7 +10,7 @@ Courseview estimates a final grade out of 20 after the second assessment. It run
 
 Extract the ZIP first. Open **dashboard/index.html** in a browser. Keep model.js and app.js beside it. The optional standalone Courseview.html combines the same files into a single page. Each example profile keeps a separate set of inputs for each course until a reset or page reload.
 
-Try Student B in Portuguese. The estimate starts at 9.16. Set the second grade to 13 and weekly study time to 2 to 5 hours. The result becomes 12.90. Changing only absences changes the advice without changing the score. Use Reset examples to restore the initial values.
+Try Dev in Portuguese. The estimate starts at 9.16. Set the second grade to 13 and weekly study time to 2 to 5 hours. The result becomes 12.90. Changing only absences changes the advice without changing the score. Use Reset examples to restore the initial values.
 
 Expand **Explore the historical data** to compare earlier marks, study hours, extracurricular participation, absences and past failures. Select Second grade to see how final grades differ across the three groups.
 
@@ -47,3 +47,11 @@ The source describes weekly study time in bands and extracurricular participatio
 ## Data credit
 
 P. Cortez (2008). [Student Performance](https://doi.org/10.24432/C5TG7T), UCI Machine Learning Repository. Original files redistributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The analysis stacks the two courses and adds a subject label. Derived charts and summaries use this combined sample.
+
+## Class overview and CSV import
+
+Open Class overview to see 12 fictional profiles and predicted band counts by subject. Use Open to edit a profile, or enter a unique alias and choose Add student. Replace both sets of example grades. Edit an alias directly in the table and press Enter. Select a second profile under Compare with.
+
+Download class CSV saves all input values. Import CSV accepts Sample-Class.csv or a file with the same header, one row per student and 2–500 unique aliases. A valid import replaces the roster after confirmation. A rejected file leaves the class unchanged. Use UTF-8 and comma separators. Avoid names or identifying information.
+
+Each subject has six integers in this order. First and second marks range from 0 to 20, failures from 0 to 3 and absences from 0 to 75. Study codes 1 through 4 mean under 2, 2–5, 5–10 and over 10 hours per week. Activities are 0 for no or 1 for yes. Scores are recomputed locally. Save your CSV before resetting or reloading.

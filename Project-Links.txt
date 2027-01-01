@@ -9,7 +9,8 @@ For a quick demo, download Courseview.html and open it in a browser.
 The dashboard runs entirely on your device.
 
 Report.pdf describes the study. Presentation.pptx includes speaker notes.
-Demo.mp4 shows six views with captions.
+Demo.mp4 shows eight views with captions.
 
 Dashboard deployment
 https://hr10-hub.github.io/student-performance-prediction/
+Sample-Class.csv contains the 12 fictional profiles for Import CSV.

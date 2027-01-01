@@ -23,3 +23,5 @@
 **What does the historical view add?** It shows the number of records behind each mean. The 291 records below 10 in period two averaged 7.08 in the final assessment. The 242 records at 14 or above averaged 15.77. This is a group comparison, not a prediction for one person.
 
 **How do the deployments differ?** GitHub Pages serves the dashboard directly. The Streamlit entry point embeds the same HTML locally. Both use the weights and historical summaries exported by train.py.
+
+**Does importing a class retrain the model?** No. Each row supplies two sets of inputs to the existing model. The class means and band counts change. The historical UCI summaries stay fixed.
