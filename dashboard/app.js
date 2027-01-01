@@ -45,7 +45,7 @@ function render(load){
   el('score').textContent=p.toFixed(2);
   el('level').textContent=(p<10?'Low':p<14?'Average':'High')+' performance';
   el('last').textContent=row[1]+' / 20';
-  plot('trend',['First','Second','Final¹'],[[row[0],row[1],p],model.means[subject]],[names[who]+' (¹ forecast)','Course mean']);
+  plot('trend',['First','Second','Final (Predicted)'],[[row[0],row[1],p],model.means[subject]],[names[who],'Course mean']);
   let peer=el('peer').selectedIndex;
   if(peer===who || peer<0) peer=(who+1)%names.length;
   el('peer').selectedIndex=peer;
