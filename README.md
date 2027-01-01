@@ -4,11 +4,17 @@ Harshith Raju H M · SkillOrbit machine learning capstone
 
 Courseview estimates a final grade out of 20 after the second assessment. It runs locally without a server, account or network connection.
 
+[Live dashboard](https://hr10-hub.github.io/student-performance-prediction/) · [Repository](https://github.com/HR10-hub/student-performance-prediction)
+
 ## Open the dashboard
 
 Extract the ZIP first. Open **dashboard/index.html** in a browser. Keep model.js and app.js beside it. The optional standalone Courseview.html combines the same files into a single page. Each example profile keeps a separate set of inputs for each course until a reset or page reload.
 
 Try Student B in Portuguese. The estimate starts at 9.16. Set the second grade to 13 and weekly study time to 2 to 5 hours. The result becomes 12.90. Changing only absences changes the advice without changing the score. Use Reset examples to restore the initial values.
+
+Expand **Explore the historical data** to compare earlier marks, study hours, extracurricular participation, absences and past failures. Select Second grade to see how final grades differ across the three groups.
+
+For Streamlit, install the requirements below and run `streamlit run streamlit_app.py`. This launches the same dashboard inside Streamlit. GitHub Pages serves the browser files directly. Run `python build_dashboard.py` after editing any browser files to refresh the standalone and Streamlit versions. Training also rebuilds them.
 
 ## Reproduce the study
 

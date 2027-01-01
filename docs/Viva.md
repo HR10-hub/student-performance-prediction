@@ -19,3 +19,7 @@
 **How does the app run without Python?** Training folds the scaler into the linear weights. JavaScript computes the weighted sum plus the intercept and limits it to the grade range. An automated test compares the exported coefficients with Python across all records.
 
 **What would improve this project?** Test on a later cohort, compare against G2 again and investigate an earlier forecast using only information available after the first assessment.
+
+**What does the historical view add?** It shows the number of records behind each mean. The 291 records below 10 in period two averaged 7.08 in the final assessment. The 242 records at 14 or above averaged 15.77. This is a group comparison, not a prediction for one person.
+
+**How do the deployments differ?** GitHub Pages serves the dashboard directly. The Streamlit entry point embeds the same HTML locally. Both use the weights and historical summaries exported by train.py.

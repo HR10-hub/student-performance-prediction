@@ -30,6 +30,17 @@ class ProjectChecks(unittest.TestCase):
         np.testing.assert_allclose(x @ model['weights'] + model['bias'],
                                    pipe.predict(data[NUM + CAT]), atol=1e-9)
 
+    def test_history_and_bundle(self):
+        script = (ROOT / 'dashboard/model.js').read_text()
+        history = json.loads(script.split('=', 1)[1].strip().rstrip(';'))['history']
+        self.assertEqual(len(history), 6)
+        for rows in history:
+            self.assertEqual(sum(row[1] for row in rows), 1044)
+        self.assertEqual(history[-1][-1], ['14 to 20', 242, 15.77])
+        html = (ROOT / 'Courseview.html').read_text()
+        for name in ['model.js', 'app.js']:
+            self.assertIn((ROOT / 'dashboard' / name).read_text(), html)
+
     def test_missing_inputs(self):
         model = joblib.load(ROOT / 'results/model.joblib')
         sample = load_data()[NUM + CAT].head(1).copy()

@@ -91,9 +91,24 @@ def train():
         np.testing.assert_allclose(encoded @ weights + bias, pipe.predict(x), atol=1e-9)
         model = dict(weights=weights.tolist(), bias=bias,
                      means=data.groupby('subject')[['G1','G2','G3']].mean().round(2).values.tolist())
+        history = []
+        for field, edges, labels in [
+            ('studytime', [0,1,2,3,4], ['Under 2 hours','2 to 5 hours','5 to 10 hours','Over 10 hours']),
+            ('absences', [-1,0,5,10,100], ['None','1 to 5','6 to 10','11 or more']),
+            ('failures', [-1,0,1,2,3], ['None','One','Two','Three']),
+            ('activities', None, None),
+            ('G1', [-1,9,13,20], ['Below 10','10 to 13','14 to 20']),
+            ('G2', [-1,9,13,20], ['Below 10','10 to 13','14 to 20'])
+        ]:
+            groups = pd.cut(data[field], edges, labels=labels) if edges else data[field]
+            history.append([[str(k), len(v), round(float(v.mean()), 2)]
+                            for k, v in data.groupby(groups, observed=True).G3])
+        model['history'] = history
         (ROOT / 'dashboard/model.js').write_text('const model = ' + json.dumps(model) + ';\n')
     else:
         raise RuntimeError('Dashboard export requires a linear winner. Review model selection.')
+    from build_dashboard import build
+    build()
     return pipe, data, a, b
 
 
