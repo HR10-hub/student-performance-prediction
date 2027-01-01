@@ -1,0 +1,15 @@
+Student Performance Prediction System
+Harshith Raju H M
+
+GitHub repository
+https://github.com/HR10-hub/student-performance-prediction
+
+Download StudentPerformance.zip to get the full project, including the data and scripts.
+For a quick demo, download Courseview.html and open it in a browser.
+The dashboard runs entirely on your device.
+
+Report.pdf describes the study. Presentation.pptx includes speaker notes.
+Demo.mp4 shows five examples with captions.
+
+Dashboard deployment
+https://courseview-student.hatchable.site
